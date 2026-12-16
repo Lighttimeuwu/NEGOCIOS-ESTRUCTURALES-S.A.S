@@ -1,0 +1,148 @@
+INSTALACION DEL PROYECTO EN OTRA PC
+Windows 10/11 - PowerShell
+
+Antes de comenzar:
+- Necesitas conexion a Internet.
+- Para instalar programas, puede que Windows solicite permisos de administrador.
+- No copies ni compartas contrasenas de PostgreSQL, claves de Resend o el archivo .env.
+
+1. INSTALAR GIT
+
+En PowerShell, comprueba si Git ya esta instalado:
+
+git --version
+
+Si no se reconoce el comando, instala Git:
+
+winget install --id Git.Git -e
+
+2. INSTALAR NODE.JS LTS
+
+Comprueba si Node.js y npm ya estan disponibles:
+
+node --version
+npm --version
+
+Si no estan instalados, instala Node.js LTS:
+
+winget install --id OpenJS.NodeJS.LTS -e
+
+Despues de instalar Git o Node.js, cierra y vuelve a abrir PowerShell.
+
+3. INSTALAR POSTGRESQL 17
+
+Si usaras una base de datos PostgreSQL local, instala PostgreSQL:
+
+winget install --id PostgreSQL.PostgreSQL.17 -e --interactive
+
+Durante la instalacion:
+- Conserva el puerto 5432.
+- Define una contrasena para el usuario postgres y guardala de forma segura.
+- Usa la configuracion regional predeterminada.
+- Desmarca la opcion para iniciar Stack Builder; no es necesario para este proyecto.
+
+Si usaras una base PostgreSQL remota, puedes omitir la instalacion local y usar la URL remota
+en DATABASE_URL.
+
+4. VERIFICAR POSTGRESQL LOCAL
+
+Abre una ventana nueva de PowerShell despues de instalar PostgreSQL y comprueba el servicio:
+
+Get-Service postgresql-x64-17
+Test-NetConnection localhost -Port 5432
+
+El servicio debe aparecer como Running y TcpTestSucceeded debe ser True.
+Si psql no se reconoce como comando, utiliza su ruta completa:
+
+& "C:\Program Files\PostgreSQL\17\bin\psql.exe" --version
+
+5. DESCARGAR EL REPOSITORIO
+
+Clona el proyecto desde GitHub y entra a su carpeta:
+
+git clone https://github.com/Lighttimeuwu/NEGOCIOS-ESTRUCTURALES-S.A.S.git
+Set-Location "NEGOCIOS-ESTRUCTURALES-S.A.S"
+
+Si el repositorio es privado, inicia sesion/autenticate en GitHub cuando Git lo solicite.
+
+6. INSTALAR LOS PAQUETES DEL PROYECTO
+
+Desde la carpeta del proyecto, instala las dependencias declaradas en package.json:
+
+npm install
+
+No instales cada paquete manualmente.
+
+7. CREAR Y CONFIGURAR .env
+
+Crear el archivo local a partir de la plantilla:
+
+Copy-Item .env.example .env
+notepad .env
+
+Para PostgreSQL local, completa DATABASE_URL con el usuario, contrasena y base de datos:
+
+DATABASE_URL="postgresql://postgres:TU_CONTRASENA@localhost:5432/negocios_estructurales?schema=public"
+NEXT_PUBLIC_SITE_URL="http://localhost:3000"
+
+Reemplaza TU_CONTRASENA localmente. Si contiene caracteres especiales de URL, codificalos.
+No pegues la contrasena en PowerShell ni la compartas por chat.
+
+Para guardar postulaciones y enviar correos, completa tambien los valores de Resend:
+
+RESEND_API_KEY="TU_API_KEY_DE_RESEND"
+MAIL_FROM="Nombre de la empresa <correo-verificado@tudominio.com>"
+HR_EMAIL="correo-de-talento-humano@tudominio.com"
+
+Obtendras esos valores al crear una cuenta de Resend y verificar un remitente.
+Para pruebas locales de base de datos se puede dejar Resend sin configurar, pero no se enviaran correos.
+
+Opcional: para activar Cloudflare Turnstile, completa ambas claves:
+
+NEXT_PUBLIC_TURNSTILE_SITE_KEY="CLAVE_PUBLICA"
+TURNSTILE_SECRET_KEY="CLAVE_SECRETA"
+
+Guarda y cierra Notepad. El archivo .env esta excluido de Git; no lo subas al repositorio.
+
+8. CREAR LA BASE DE DATOS LOCAL
+
+Este paso aplica solo si instalaste PostgreSQL local y la base aun no existe:
+
+& "C:\Program Files\PostgreSQL\17\bin\psql.exe" -U postgres -h localhost -p 5432 -W -c "CREATE DATABASE negocios_estructurales;"
+
+Ingresa la contrasena de PostgreSQL cuando se solicite. Si la base ya existe, no vuelvas a crearla.
+Si utilizas PostgreSQL remoto, omite este paso.
+
+9. GENERAR PRISMA Y PREPARAR LAS TABLAS
+
+Desde la carpeta del proyecto:
+
+npm run db:generate
+npm run db:push
+
+El comando db:push necesita que DATABASE_URL este correctamente guardada en .env y que la base
+de datos exista y sea accesible.
+
+10. INICIAR EL SITIO
+
+npm run dev
+
+Abre http://localhost:3000 en el navegador.
+Para detener el servidor, presiona Ctrl+C en la ventana de PowerShell.
+
+11. COMPILAR PARA PRODUCCION (OPCIONAL)
+
+Primero compila:
+
+npm run build
+
+Si la compilacion termina sin errores, inicia el servidor:
+
+npm start
+
+NOTAS
+
+- El servicio PostgreSQL local escucha en el puerto 5432; Next.js usa el puerto 3000 por defecto.
+- Si cambias el puerto de PostgreSQL, actualiza DATABASE_URL.
+- El formulario valida el PDF, pero actualmente solo guarda su nombre; el archivo PDF no se conserva.
+  Antes de usar postulaciones en produccion, integra almacenamiento privado de archivos.

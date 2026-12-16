@@ -18,11 +18,12 @@ export async function POST(req: Request) {
   }
 
   const d = parsed.data;
+  if (!process.env.DATABASE_URL)
+    return NextResponse.json({ error: "La base de datos no está configurada." }, { status: 503 });
+
   // TODO: subir `cv` a Cloudflare R2 / S3 y guardar su URL en lugar del nombre.
-  if (process.env.DATABASE_URL) {
-    const { db } = await import("@/lib/db");
-    await db.application.create({ data: { nombre: d.nombre, email: d.email, tel: d.tel, vacante: d.vacante, cvName: cv.name } });
-  }
+  const { db } = await import("@/lib/db");
+  await db.application.create({ data: { nombre: d.nombre, email: d.email, tel: d.tel, vacante: d.vacante, cvName: cv.name } });
   if (process.env.RESEND_API_KEY) {
     const resend = new Resend(process.env.RESEND_API_KEY);
     const from = process.env.MAIL_FROM!;

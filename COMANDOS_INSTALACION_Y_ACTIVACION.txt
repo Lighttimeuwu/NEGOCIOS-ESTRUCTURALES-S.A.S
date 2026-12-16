@@ -29,28 +29,37 @@ npm install
 
 Si no tienes PostgreSQL instalado, puedes instalarlo con winget:
 
-winget install --id PostgreSQL.PostgreSQL -e --interactive
+winget install --id PostgreSQL.PostgreSQL.17 -e --interactive
 
 Durante la instalacion, define una contrasena para el usuario de PostgreSQL y guardala de forma segura.
 Tambien puedes usar una base PostgreSQL administrada por un proveedor y copiar su URL de conexion.
 
-5. CREAR Y EDITAR LAS VARIABLES LOCALES
+Verificar que PostgreSQL y su cliente esten disponibles:
 
-Crear .env.local a partir del ejemplo (solo si aun no existe):
+psql --version
+Get-Service *postgres*
+Test-NetConnection localhost -Port 5432
 
-if (-not (Test-Path ".env.local")) { Copy-Item ".env.example" ".env.local" }
+5. CREAR Y EDITAR LAS VARIABLES DE ENTORNO
+
+Prisma CLI lee las variables desde .env en la raiz del proyecto. Crear ese archivo desde el ejemplo
+si no existe o esta vacio:
+
+if ((-not (Test-Path ".env")) -or ((Get-Item ".env").Length -eq 0)) { Copy-Item ".env.example" ".env" -Force }
 
 Abrir el archivo para completar los valores:
 
-notepad .env.local
+notepad .env
 
-Configurar, como minimo, DATABASE_URL con los datos de tu PostgreSQL. Ejemplo:
+Configurar, como minimo, DATABASE_URL con los datos de tu PostgreSQL. Ejemplo para una base local:
 
 DATABASE_URL="postgresql://postgres:TU_CONTRASENA@localhost:5432/negocios_estructurales?schema=public"
 NEXT_PUBLIC_SITE_URL="http://localhost:3000"
 
+Reemplaza TU_CONTRASENA. Si contiene caracteres especiales de URL, codificalos antes de ponerla en la URL.
+
 Para guardar postulaciones y enviar correos, crear una cuenta de Resend, obtener una API key
-y verificar un remitente. Completar tambien:
+y verificar un remitente. Completar tambien en .env:
 
 RESEND_API_KEY="TU_API_KEY_DE_RESEND"
 MAIL_FROM="Nombre de la empresa <correo-verificado@tudominio.com>"
@@ -58,7 +67,13 @@ HR_EMAIL="correo-de-talento-humano@tudominio.com"
 
 No publiques ni compartas .env.local ni sus claves.
 
-6. PREPARAR LA BASE DE DATOS
+6. CREAR LA BASE DE DATOS Y PREPARAR EL ESQUEMA
+
+Si la base negocios_estructurales aun no existe, crearla. El comando pedira la contrasena del usuario postgres:
+
+psql -U postgres -h localhost -p 5432 -W -c "CREATE DATABASE negocios_estructurales;"
+
+Si durante la instalacion elegiste otro usuario, reemplaza postgres por ese usuario.
 
 Generar el cliente de Prisma:
 

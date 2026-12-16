@@ -14,12 +14,12 @@ Sitio web de selección construido con Next.js, React, TypeScript y Tailwind CSS
 
 ```bash
 npm install
-Copy-Item .env.example .env.local
+Copy-Item .env.example .env
 npm run db:push
 npm run dev
 ```
 
-Configura las variables de `.env.local` antes de usar el formulario. La página estará disponible en `http://localhost:3000`.
+Configura las variables de `.env` antes de usar el formulario. Se usa `.env` porque tanto Prisma CLI como Next.js pueden leerlo desde la raíz. La página estará disponible en `http://localhost:3000`.
 
 Para una compilación de producción:
 
