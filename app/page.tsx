@@ -1,0 +1,33 @@
+import { Header } from "@/components/header";
+import { Hero } from "@/components/hero";
+import { Jobs } from "@/components/jobs";
+import { ApplyForm } from "@/components/apply-form";
+import { Stats, Benefits, Testimonials, Process, Operation, Compliance, FinalCta, Footer } from "@/components/home-sections";
+import { VACANTES } from "@/lib/data";
+
+const jsonLd = VACANTES.map((v) => ({
+  "@context": "https://schema.org", "@type": "JobPosting", title: v.titulo,
+  description: `Gestión de cartera de crédito de ${v.pais}. Modalidad ${v.modalidad}. Texto de relleno.`,
+  datePosted: "2026-12-16", employmentType: "FULL_TIME",
+  hiringOrganization: { "@type": "Organization", name: "Negocios Estructurales S.A.S" },
+  jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: "Bogotá", addressCountry: "CO" } },
+  baseSalary: { "@type": "MonetaryAmount", currency: "COP", value: { "@type": "QuantitativeValue", minValue: v.min, maxValue: v.max, unitText: "MONTH" } },
+}));
+
+export default function Home() {
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <Header />
+      <main>
+        <Hero /><Stats /><Benefits /><Jobs /><Testimonials /><Process /><Operation /><Compliance />
+        <section id="postular" className="py-20"><div className="wrap grid gap-10 md:grid-cols-[1fr_1.2fr]">
+          <div><h2 className="text-4xl font-bold">Postúlate hoy</h2><p className="mt-4 max-w-[48ch] text-xl text-muted">Déjanos tus datos y Talento Humano te contactará.</p></div>
+          <ApplyForm />
+        </div></section>
+        <FinalCta />
+      </main>
+      <Footer />
+    </>
+  );
+}

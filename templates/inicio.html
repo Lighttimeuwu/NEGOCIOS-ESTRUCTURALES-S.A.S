@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Negocios Estructurales S.A.S | Trabaja con nosotros</title>
+  <meta name="description" content="Únete al equipo de cobranza de Negocios Estructurales S.A.S. Vacantes, capacitación y crecimiento profesional en Colombia.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="header" id="header">
+    <div class="wrap header__in">
+      <a href="#inicio" class="brand" aria-label="Negocios Estructurales, inicio">
+        <img src="../static/img/logo.jpeg" alt="Negocios Estructurales" height="48">
+      </a>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#nosotros">Nosotros</a>
+        <a href="#beneficios">Beneficios</a>
+        <a href="#vacantes">Vacantes</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#cumplimiento">Cumplimiento</a>
+        <a href="#postular" class="btn btn--sm">Postularme</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="wrap hero__in">
+        <div class="hero__txt">
+          <h1>Construye una carrera sólida en gestión de cobranza</h1>
+          <p class="lead">Somos un equipo en Colombia que gestiona carteras de crédito para operaciones en México y España. Buscamos asesores que quieran crecer con capacitación real y metas claras.</p>
+          <div class="hero__cta">
+            <a href="#vacantes" class="btn">Ver vacantes</a>
+            <a href="#proceso" class="btn btn--ghost">Cómo es el proceso</a>
+          </div>
+        </div>
+        <div class="bars" aria-hidden="true">
+          <i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:64%"></i><i style="--h:78%"></i><i style="--h:100%"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- CIFRAS -->
+    <section class="stats">
+      <div class="wrap stats__grid">
+        <div><strong data-count="150" data-suffix="+">150+</strong><span>asesores en el equipo</span></div>
+        <div><strong data-count="3">3</strong><span>países en operación</span></div>
+        <div><strong data-count="8" data-suffix="+">8+</strong><span>años de experiencia</span></div>
+        <div><strong data-count="40" data-suffix="h">40h</strong><span>de capacitación inicial</span></div>
+      </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section class="section" id="nosotros">
+      <div class="wrap split">
+        <div>
+          <h2>Una operación seria, con las personas en el centro</h2>
+        </div>
+        <div class="prose">
+          <p>Negocios Estructurales S.A.S es una empresa de gestión de cobranza que opera desde Colombia. Trabajamos con aplicativos y carteras de México y España, siempre bajo procesos claros, trazables y respetuosos.</p>
+          <p>Texto de relleno: aquí irá la historia de la empresa, su misión, visión y los valores que guían el trabajo diario del equipo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section class="section section--tint" id="beneficios">
+      <div class="wrap">
+        <h2>Lo que ganas al unirte</h2>
+        <div class="cards">
+          <article class="card"><h3>Ingresos competitivos</h3><p>Salario base más bonificaciones por cumplimiento, con reglas de pago claras desde el primer día.</p></article>
+          <article class="card"><h3>Capacitación pagada</h3><p>Aprende negociación, manejo de herramientas y normativa antes de tomar tu primera llamada.</p></article>
+          <article class="card"><h3>Plan de carrera</h3><p>Rutas definidas hacia coordinación, calidad y formación. Los ascensos se miden por resultados.</p></article>
+          <article class="card"><h3>Ambiente y bienestar</h3><p>Horarios definidos, pausas activas y un equipo de líderes que acompaña tu proceso.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VACANTES -->
+    <section class="section" id="vacantes">
+      <div class="wrap">
+        <div class="head-row">
+          <h2>Vacantes abiertas</h2>
+          <div class="filters">
+            <label>Cartera
+              <select id="fPais"><option value="">Todas</option><option>México</option><option>España</option></select>
+            </label>
+            <label>Modalidad
+              <select id="fMod"><option value="">Todas</option><option>Presencial</option><option>Híbrido</option></select>
+            </label>
+          </div>
+        </div>
+        <ul class="jobs" id="jobs" aria-live="polite"></ul>
+      </div>
+    </section>
+
+    <!-- PROCESO -->
+    <section class="section section--dark" id="proceso">
+      <div class="wrap">
+        <h2>Así es el proceso de selección</h2>
+        <ol class="steps">
+          <li><h3>Postulación</h3><p>Llenas el formulario y adjuntas tu hoja de vida.</p></li>
+          <li><h3>Entrevista</h3><p>Conversamos sobre tu experiencia y lo que buscas.</p></li>
+          <li><h3>Prueba corta</h3><p>Un ejercicio de comunicación y manejo de objeciones.</p></li>
+          <li><h3>Oferta</h3><p>Si encajas, recibes la propuesta y fecha de ingreso.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- OPERACIÓN -->
+    <section class="section">
+      <div class="wrap split">
+        <div>
+          <h2>Operamos desde Colombia para México y España</h2>
+        </div>
+        <div class="prose">
+          <p>Nuestro equipo en Colombia gestiona carteras de dos mercados con horarios y procesos adaptados a cada uno.</p>
+          <ul class="route">
+            <li>Colombia<small>Sede de la operación</small></li>
+            <li>México<small>Cartera de crédito</small></li>
+            <li>España<small>Cartera de crédito</small></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUMPLIMIENTO -->
+    <section class="section section--tint" id="cumplimiento">
+      <div class="wrap split">
+        <div>
+          <h2>Cobramos con respeto y dentro de la ley</h2>
+        </div>
+        <div class="prose">
+          <p>Cada gestión se hace con trato digno, información veraz y horarios permitidos. Tus datos como candidato se tratan conforme a la Ley 1581 de 2012 (Colombia).</p>
+          <p>Texto de relleno: aquí irán el código de ética, la política de protección de datos y los canales de reclamación.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- POSTULACIÓN -->
+    <section class="section" id="postular">
+      <div class="wrap form-wrap">
+        <div>
+          <h2>Postúlate hoy</h2>
+          <p class="lead">Déjanos tus datos y el equipo de Talento Humano te contactará.</p>
+        </div>
+        <form id="form" class="form" novalidate>
+          <div class="field"><label for="nombre">Nombre completo</label><input id="nombre" name="nombre" type="text" autocomplete="name" required><small class="err"></small></div>
+          <div class="field"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" required><small class="err"></small></div>
+          <div class="field"><label for="tel">Celular</label><input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="300 000 0000" required><small class="err"></small></div>
+          <div class="field"><label for="cargo">Vacante de interés</label>
+            <select id="cargo" name="cargo" required><option value="">Selecciona una</option></select><small class="err"></small></div>
+          <div class="field"><label for="cv">Hoja de vida (PDF, máx. 5 MB)</label><input id="cv" name="cv" type="file" accept=".pdf" required><small class="err"></small></div>
+          <div class="field field--check"><input id="ok" name="ok" type="checkbox" required><label for="ok">Autorizo el tratamiento de mis datos personales para el proceso de selección.</label><small class="err"></small></div>
+          <button class="btn" type="submit">Enviar postulación</button>
+          <p class="form__ok" id="formOk" role="status" hidden>Recibimos tu postulación. Revisa tu correo en las próximas horas.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__in">
+      <div>
+        <p class="footer__name">Negocios Estructurales S.A.S</p>
+        <p>Bogotá, Colombia<br>talento@negociosestructurales.com</p>
+      </div>
+      <nav aria-label="Legal">
+        <a href="#">Política de privacidad</a>
+        <a href="#">Términos y condiciones</a>
+        <a href="#">Cookies</a>
+      </nav>
+    </div>
+    <p class="wrap footer__copy">© <span id="year"></span> Negocios Estructurales S.A.S. Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="../static/js/main.js"></script>
+</body>
+</html>

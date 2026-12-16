@@ -1,0 +1,109 @@
+COMANDOS DE INSTALACION Y ACTIVACION
+Negocios Estructurales S.A.S.
+Windows PowerShell
+
+1. REQUISITOS
+
+Verificar si Node.js y npm ya estan instalados:
+
+node --version
+npm --version
+
+Si Node.js no esta instalado, instalar la version LTS:
+
+winget install --id OpenJS.NodeJS.LTS -e
+
+Despues de instalar, cerrar y abrir PowerShell de nuevo y verificar las versiones.
+
+2. IR A LA CARPETA DEL PROYECTO
+
+Set-Location "C:\Users\Johander\Documents\GitHub\NEGOCIOS-ESTRUCTURALES-S.A.S"
+
+3. INSTALAR LAS DEPENDENCIAS DE JAVASCRIPT
+
+El proyecto ya declara sus paquetes en package.json. No hace falta instalarlos uno por uno:
+
+npm install
+
+4. INSTALAR Y CONFIGURAR POSTGRESQL
+
+Si no tienes PostgreSQL instalado, puedes instalarlo con winget:
+
+winget install --id PostgreSQL.PostgreSQL -e --interactive
+
+Durante la instalacion, define una contrasena para el usuario de PostgreSQL y guardala de forma segura.
+Tambien puedes usar una base PostgreSQL administrada por un proveedor y copiar su URL de conexion.
+
+5. CREAR Y EDITAR LAS VARIABLES LOCALES
+
+Crear .env.local a partir del ejemplo (solo si aun no existe):
+
+if (-not (Test-Path ".env.local")) { Copy-Item ".env.example" ".env.local" }
+
+Abrir el archivo para completar los valores:
+
+notepad .env.local
+
+Configurar, como minimo, DATABASE_URL con los datos de tu PostgreSQL. Ejemplo:
+
+DATABASE_URL="postgresql://postgres:TU_CONTRASENA@localhost:5432/negocios_estructurales?schema=public"
+NEXT_PUBLIC_SITE_URL="http://localhost:3000"
+
+Para guardar postulaciones y enviar correos, crear una cuenta de Resend, obtener una API key
+y verificar un remitente. Completar tambien:
+
+RESEND_API_KEY="TU_API_KEY_DE_RESEND"
+MAIL_FROM="Nombre de la empresa <correo-verificado@tudominio.com>"
+HR_EMAIL="correo-de-talento-humano@tudominio.com"
+
+No publiques ni compartas .env.local ni sus claves.
+
+6. PREPARAR LA BASE DE DATOS
+
+Generar el cliente de Prisma:
+
+npm run db:generate
+
+Crear/sincronizar las tablas en PostgreSQL:
+
+npm run db:push
+
+7. OPCIONAL: ACTIVAR CLOUDFLARE TURNSTILE
+
+Si quieres proteger el formulario contra envios automatizados, crea un sitio en Cloudflare Turnstile
+y agrega las dos claves a .env.local:
+
+NEXT_PUBLIC_TURNSTILE_SITE_KEY="CLAVE_PUBLICA"
+TURNSTILE_SECRET_KEY="CLAVE_SECRETA"
+
+Si no lo vas a usar, deja ambas variables vacias.
+
+8. ACTIVAR EL SITIO EN DESARROLLO
+
+Desde la carpeta del proyecto:
+
+npm run dev
+
+Abrir en el navegador:
+
+http://localhost:3000
+
+Para detener el servidor, presionar Ctrl+C en PowerShell.
+
+9. COMPILAR Y EJECUTAR EN MODO PRODUCCION
+
+Ejecutar primero la compilacion:
+
+npm run build
+
+Si la compilacion termina correctamente, iniciar el servidor:
+
+npm start
+
+10. NOTAS IMPORTANTES
+
+- npm install instala las dependencias ya declaradas por el proyecto.
+- PostgreSQL y Resend son servicios externos; requieren instalacion/configuracion aparte.
+- Cloudflare Turnstile es opcional.
+- El formulario valida el PDF, pero actualmente solo guarda el nombre del archivo; el PDF no se conserva.
+  Antes de usar el formulario en produccion, integrar almacenamiento privado para los archivos.
