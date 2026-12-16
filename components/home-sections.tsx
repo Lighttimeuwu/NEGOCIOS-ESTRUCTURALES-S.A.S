@@ -1,5 +1,6 @@
 import { Banknote, GraduationCap, TrendingUp, HeartHandshake, Quote, ShieldCheck } from "lucide-react";
 import { Reveal } from "./reveal";
+import { CountUp } from "./count-up";
 import { TESTIMONIOS } from "@/lib/data";
 
 const BENEFICIOS = [
@@ -9,18 +10,18 @@ const BENEFICIOS = [
   [HeartHandshake, "Buen ambiente", "Horarios definidos, pausas activas y líderes que te acompañan."],
 ] as const;
 const PASOS = [["Postulación", "Llenas el formulario y adjuntas tu hoja de vida."], ["Entrevista", "Conversamos sobre tu experiencia y lo que buscas."], ["Prueba corta", "Un ejercicio de comunicación y manejo de objeciones."], ["Oferta", "Si encajas, recibes la propuesta y la fecha de ingreso."]];
-const CIFRAS = [["150+", "asesores en el equipo"], ["3", "países en operación"], ["8+", "años de experiencia"], ["40 h", "de capacitación inicial"]];
+const CIFRAS: [number, string, string][] = [[150, "+", "asesores en el equipo"], [3, "", "países en operación"], [8, "+", "años de experiencia"], [40, " h", "de capacitación inicial"]];
 
 export const Stats = () => (
   <section className="bg-navy text-white"><dl className="wrap grid grid-cols-2 gap-6 py-10 md:grid-cols-4">
-    {CIFRAS.map(([n, t]) => <div key={t}><dt className="font-head text-4xl font-bold md:text-5xl">{n}</dt><dd className="mt-1 text-mist">{t}</dd></div>)}
+    {CIFRAS.map(([n, s, t]) => <div key={t}><dt className="font-head text-4xl font-bold md:text-5xl"><CountUp to={n} suffix={s} /></dt><dd className="mt-1 text-mist">{t}</dd></div>)}
   </dl></section>
 );
 export const Benefits = () => (
   <section id="beneficios" className="bg-paper py-20"><div className="wrap">
     <Reveal><h2 className="text-4xl font-bold">Por qué trabajar con nosotros</h2></Reveal>
     <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      {BENEFICIOS.map(([Icon, t, d]) => <Reveal key={t}><article className="h-full rounded-xl border border-slate-200 border-t-4 border-t-steel bg-white p-6"><Icon className="mb-4 text-steel" /><h3 className="text-xl font-medium">{t}</h3><p className="mt-2 text-muted">{d}</p></article></Reveal>)}
+      {BENEFICIOS.map(([Icon, t, d]) => <Reveal key={t}><article className="h-full rounded-xl border border-slate-200 border-t-4 border-t-steel bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_0_2.5rem_rgba(63,106,150,.28)]"><Icon className="mb-4 text-steel" /><h3 className="text-xl font-medium">{t}</h3><p className="mt-2 text-muted">{d}</p></article></Reveal>)}
     </div></div></section>
 );
 export const Testimonials = () => (
