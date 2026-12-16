@@ -5,6 +5,7 @@
   --font-sans: var(--font-instrument), system-ui, sans-serif;
 }
 html { scroll-padding-top: 5rem; }
+html, body { overflow-x: clip; }
 body { @apply bg-white font-sans text-ink antialiased; }
 h1, h2, h3 { @apply font-head text-navy tracking-tight; }
 :focus-visible { outline: 3px solid var(--color-steel); outline-offset: 3px; }

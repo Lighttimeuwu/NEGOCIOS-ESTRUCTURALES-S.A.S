@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { ChevronDown, MapPin, Wallet } from "lucide-react";
 import { VACANTES } from "@/lib/data";
+import { FlyIn } from "./fly-in";
 
 const sel = "w-full rounded-lg border-[1.5px] border-slate-200 bg-white px-3 py-2";
 
@@ -10,7 +11,7 @@ export function Jobs() {
   const list = VACANTES.filter((v) => (!pais || v.pais === pais) && (!mod || v.modalidad === mod));
   return (
     <section id="vacantes" className="py-20">
-      <div className="wrap">
+      <FlyIn from="right" className="wrap">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
           <h2 className="text-4xl font-bold">Vacantes destacadas</h2>
           <div className="flex gap-3 text-sm font-semibold">
@@ -47,7 +48,7 @@ export function Jobs() {
             );
           })}
         </ul>
-      </div>
+      </FlyIn>
     </section>
   );
 }

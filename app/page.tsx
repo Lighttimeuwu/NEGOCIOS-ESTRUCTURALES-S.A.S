@@ -2,6 +2,7 @@ import { Header } from "@/components/header";
 import { Hero } from "@/components/hero";
 import { Jobs } from "@/components/jobs";
 import { ApplyForm } from "@/components/apply-form";
+import { FlyIn } from "@/components/fly-in";
 import { Stats, Benefits, Testimonials, Process, Operation, Compliance, FinalCta, Footer } from "@/components/home-sections";
 import { VACANTES } from "@/lib/data";
 
@@ -21,10 +22,10 @@ export default function Home() {
       <Header />
       <main>
         <Hero /><Stats /><Benefits /><Jobs /><Testimonials /><Process /><Operation /><Compliance />
-        <section id="postular" className="py-20"><div className="wrap grid gap-10 md:grid-cols-[1fr_1.2fr]">
+        <section id="postular" className="py-20"><FlyIn from="left" className="wrap grid gap-10 md:grid-cols-[1fr_1.2fr]">
           <div><h2 className="text-4xl font-bold">Postúlate hoy</h2><p className="mt-4 max-w-[48ch] text-xl text-muted">Déjanos tus datos y Talento Humano te contactará.</p></div>
           <ApplyForm />
-        </div></section>
+        </FlyIn></section>
         <FinalCta />
       </main>
       <Footer />
