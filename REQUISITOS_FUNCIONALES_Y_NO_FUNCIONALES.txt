@@ -1,0 +1,107 @@
+REQUISITOS FUNCIONALES Y NO FUNCIONALES
+Negocios Estructurales S.A.S. - Sitio web de selección
+
+Versión: 1.0
+Fecha: 23 de diciembre de 2026
+
+1. PROPÓSITO Y ALCANCE
+
+Este documento describe los requisitos del sitio web de selección de personal de Negocios Estructurales S.A.S., de acuerdo con las funciones y la configuración observadas en el proyecto. El sitio permite conocer la empresa y sus oportunidades laborales, filtrar vacantes y enviar postulaciones.
+
+Los requisitos describen el estado actual previsto del producto; las limitaciones y elementos pendientes se indican al final para distinguirlos de las funciones disponibles.
+
+2. REQUISITOS FUNCIONALES
+
+RF-01. Presentación de la empresa
+El sitio debe presentar información institucional y de reclutamiento, incluyendo beneficios, cifras destacadas, testimonios, proceso de selección, operación y lineamientos de cumplimiento.
+
+RF-02. Navegación
+El sitio debe ofrecer navegación hacia las secciones de beneficios, vacantes, proceso de selección y cumplimiento, además de accesos para iniciar una postulación.
+
+RF-03. Navegación adaptable
+En pantallas pequeñas, el usuario debe poder abrir y cerrar el menú de navegación. Al elegir un enlace, el menú debe cerrarse.
+
+RF-04. Listado de vacantes
+El sitio debe mostrar las vacantes configuradas con su título, cartera o país, modalidad y salario publicado.
+
+RF-05. Filtrado de vacantes
+El usuario debe poder filtrar las vacantes por cartera/país (México o España) y modalidad (presencial o híbrido). Los filtros deben poder combinarse y cada filtro debe incluir la opción de mostrar todas las opciones. Si no hay coincidencias, se debe informar al usuario.
+
+RF-06. Detalle de vacante
+El usuario debe poder expandir y contraer los detalles de una vacante. La vista debe indicar horario, salario y requisitos; los datos de horario y requisitos deben completarse antes de considerar esa información definitiva.
+
+RF-07. Inicio de postulación desde una vacante
+Cada vacante debe ofrecer un acceso para ir al formulario de postulación asociado a esa vacante.
+
+RF-08. Datos de postulación
+El formulario debe permitir ingresar nombre completo, correo electrónico, celular, vacante de interés y hoja de vida, y solicitar autorización para tratar los datos personales con fines del proceso de selección.
+
+RF-09. Validación de datos
+El sistema debe validar que el nombre contenga al menos nombre y apellido, que el correo tenga formato válido, que el celular cumpla el formato aceptado, que se seleccione una vacante y que se otorgue el consentimiento. Debe comunicar los errores junto a los campos correspondientes.
+
+RF-10. Validación de hoja de vida
+El formulario debe aceptar una hoja de vida en PDF de hasta 5 MB. El servidor debe validar que se haya adjuntado un archivo, que no esté vacío, que no supere el límite y que su contenido comience con la firma de un PDF.
+
+RF-11. Envío de postulación
+Al enviar el formulario, el sistema debe transmitir los datos al servidor, validar nuevamente la información y registrar la postulación en la base de datos, incluyendo nombre, correo, teléfono, vacante, nombre del archivo y fecha de registro.
+
+RF-12. Notificaciones por correo
+Después de registrar una postulación, el sistema debe enviar una notificación al correo configurado de Talento Humano y una confirmación al correo del candidato. Si falla el correo de confirmación después de guardar la postulación, debe informarse que la postulación quedó registrada, pero que no se pudo enviar la confirmación.
+
+RF-13. Protección opcional contra bots
+Cuando se configure Cloudflare Turnstile en el servidor, el sistema debe validar la respuesta del desafío antes de procesar la postulación. La interfaz debe mostrar el desafío cuando se configure su clave pública.
+
+RF-14. Estados del envío
+La interfaz debe informar el resultado del envío: postulación recibida, error de validación o procesamiento, falta de conexión, o registro completado con fallo del correo de confirmación. Mientras se procesa la solicitud, el botón de envío debe indicar que está enviando y no permitir un envío repetido desde ese control.
+
+RF-15. Aviso de cookies
+El sitio debe mostrar un aviso de cookies con opciones para aceptar todas o conservar solo las esenciales. Debe recordar la opción seleccionada en el navegador y ocultar el aviso después de la selección.
+
+RF-16. Metadatos y vacantes estructuradas
+El sitio debe incluir metadatos en español para compartir la página y datos estructurados de tipo JobPosting para las vacantes publicadas.
+
+3. REQUISITOS NO FUNCIONALES
+
+RNF-01. Idioma y localización
+La interfaz y los mensajes del sitio deben estar en español. El documento HTML debe declarar la localización es-CO.
+
+RNF-02. Compatibilidad tecnológica
+La aplicación debe ejecutarse con Next.js, React y TypeScript. Para la instalación y ejecución se debe usar una versión de Node.js compatible con Next.js 15; el proyecto documenta Node.js 20 LTS y un mínimo de 18.18.
+
+RNF-03. Persistencia
+El servicio de postulaciones debe utilizar PostgreSQL mediante Prisma. La conexión debe configurarse mediante DATABASE_URL.
+
+RNF-04. Servicio de correo
+El envío de correos debe utilizar Resend y requiere configurar RESEND_API_KEY, MAIL_FROM y HR_EMAIL. Si la base de datos o los datos de correo requeridos no están configurados, el servicio debe responder con un error explícito y no confirmar falsamente que la solicitud fue procesada.
+
+RNF-05. Límites y validación en servidor
+Las validaciones relevantes de los datos y del archivo deben ejecutarse en el servidor, además de las validaciones de la interfaz. El tamaño máximo del PDF es 5 MB.
+
+RNF-06. Protección de contenido en correos
+Los valores proporcionados por el usuario que se insertan en el contenido HTML del correo deben escaparse para evitar que se interpreten como marcado HTML.
+
+RNF-07. Accesibilidad básica
+Los controles deben tener etiquetas o nombres accesibles; los errores deben anunciarse como alertas y el resultado del envío debe presentarse como estado accesible. Los controles de menú y detalle deben exponer su estado expandido.
+
+RNF-08. Adaptación a tamaños de pantalla
+La navegación, el listado de vacantes, las secciones informativas y el formulario deben poder utilizarse en pantallas móviles y de escritorio.
+
+RNF-09. Indexabilidad y presentación al compartir
+La página debe proporcionar título, descripción, metadatos Open Graph y datos estructurados de vacantes para buscadores y plataformas que generen vistas previas.
+
+RNF-10. Configuración de secretos
+Las claves y credenciales de base de datos, correo y Turnstile deben configurarse mediante variables de entorno, no exponerse en el código del cliente ni almacenarse en el repositorio.
+
+4. PENDIENTES Y LIMITACIONES CONOCIDAS
+
+- El archivo PDF se valida durante la solicitud, pero no se conserva en un almacenamiento privado. La base de datos guarda únicamente su nombre. Por tanto, el requisito de almacenamiento y posterior acceso seguro a la hoja de vida está pendiente.
+- Algunos datos visibles de vacantes (por ejemplo, horario y requisitos) aparecen como marcadores de posición y deben reemplazarse por información aprobada.
+- Parte del contenido institucional y testimonial se identifica como texto de relleno y requiere confirmación antes de publicarse.
+- El aviso menciona analítica opcional, pero la selección actual solo guarda una preferencia en el navegador; no se observa integración de analítica.
+- Los enlaces de política de privacidad, términos y cookies aún no conducen a documentos legales publicados. El texto de consentimiento y el tratamiento real de datos deben revisarse y aprobarse antes de operar el proceso en producción.
+- La protección Turnstile solo está activa cuando se configuran las claves correspondientes.
+- Los datos estructurados de las vacantes incluyen valores configurados en el proyecto y deben mantenerse sincronizados con las vacantes reales y sus condiciones vigentes.
+
+5. DEPENDENCIAS OPERATIVAS
+
+Para operar el flujo de postulaciones se requiere una base de datos PostgreSQL y las variables de entorno de conexión y correo indicadas en la documentación de instalación. Turnstile es opcional. La aplicación permite instalar dependencias con npm y ejecutar el sitio en modo desarrollo o producción mediante los scripts definidos en el proyecto.
