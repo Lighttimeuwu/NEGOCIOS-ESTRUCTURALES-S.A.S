@@ -10,10 +10,10 @@ export function Jobs() {
   const [pais, setPais] = useState(""), [mod, setMod] = useState(""), [open, setOpen] = useState<string | null>(null);
   const list = VACANTES.filter((v) => (!pais || v.pais === pais) && (!mod || v.modalidad === mod));
   return (
-    <section id="vacantes" className="py-20">
+    <section id="vacantes" className="editorial-section opportunities-section">
       <FlyIn from="right" className="wrap">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
-          <h2 className="text-4xl font-bold">Vacantes destacadas</h2>
+          <div><span className="eyebrow">HAY TALENTO. HAY POSIBILIDADES.</span><h2>Vacantes <span>destacadas.</span></h2></div>
           <div className="flex gap-3 text-sm font-semibold">
             <label className="grid gap-1">Cartera<select className={sel} value={pais} onChange={(e) => setPais(e.target.value)}><option value="">Todas</option><option>México</option><option>España</option></select></label>
             <label className="grid gap-1">Modalidad<select className={sel} value={mod} onChange={(e) => setMod(e.target.value)}><option value="">Todas</option><option>Presencial</option><option>Híbrido</option></select></label>
@@ -24,7 +24,7 @@ export function Jobs() {
           {list.map((v) => {
             const isOpen = open === v.id;
             return (
-              <li key={v.id} className={`rounded-xl border p-5 transition duration-300 hover:border-steel hover:shadow-[0_0_2.5rem_rgba(63,106,150,.2)] ${isOpen ? "border-steel bg-paper" : "border-slate-200"}`}>
+              <li key={v.id} className={`job-card rounded-3xl border p-6 transition duration-300 hover:border-steel hover:shadow-[0_0_2.5rem_rgba(63,106,150,.2)] ${isOpen ? "border-steel bg-paper" : "border-slate-200"}`}>
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <h3 className="text-xl font-medium">{v.titulo}</h3>

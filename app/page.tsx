@@ -22,8 +22,8 @@ export default function Home() {
       <Header />
       <main>
         <Hero /><Stats /><Benefits /><Jobs /><Testimonials /><Process /><Operation /><Compliance />
-        <section id="postular" className="py-20"><FlyIn from="left" className="wrap grid gap-10 md:grid-cols-[1fr_1.2fr]">
-          <div><h2 className="text-4xl font-bold">Postúlate hoy</h2><p className="mt-4 max-w-[48ch] text-xl text-muted">Déjanos tus datos y Talento Humano te contactará.</p></div>
+        <section id="postular" className="editorial-section"><FlyIn from="left" className="wrap grid gap-10 md:grid-cols-[1fr_1.2fr]">
+          <div><span className="eyebrow">TU PRÓXIMO PASO EMPIEZA AQUÍ</span><h2>Postúlate <span>hoy.</span></h2><p className="mt-4 max-w-[48ch] text-xl text-muted">Déjanos tus datos y Talento Humano te contactará.</p></div>
           <ApplyForm />
         </FlyIn></section>
         <FinalCta />
