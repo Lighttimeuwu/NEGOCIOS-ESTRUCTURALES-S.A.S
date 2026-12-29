@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @source not "../test";
+@source not "../tests";
 @theme {
   --color-navy: #142f4d; --color-steel: #235f96; --color-mist: #a9cce6; --color-paper: #e8f2fa; --color-ink: #1a3047; --color-muted: #425b74;
   --font-head: var(--font-bricolage), system-ui, sans-serif;
@@ -178,3 +179,23 @@ html { scroll-padding-top: 108px; }
   .navigation { display: none; position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100vh - 86px); overflow-y: auto; padding: 25px; border-bottom: 1px solid var(--editorial-border); background: white; }
   .navigation.is-open { display: flex; flex-direction: column; align-items: stretch; gap: 20px; }
 }
+  .context-image { min-width: 0; margin: 0; }
+  .context-image-frame { overflow: hidden; border: 1px solid var(--editorial-border); border-radius: 20px; background: #dceefa; box-shadow: 0 18px 45px rgba(20,47,77,.12); }
+  .context-image-media { display: block; width: 100%; height: auto; object-fit: cover; }
+  .context-image figcaption { margin-top: 8px; color: var(--color-muted); font-size: 10px; line-height: 1.5; }
+  .hero-visual { position: relative; }
+  .hero-context-image .context-image-frame { border-color: rgba(184,219,245,.35); box-shadow: 0 24px 60px rgba(4,22,40,.3); }
+  .hero-context-image .context-image-media { aspect-ratio: 4 / 3; }
+  .hero-context-image figcaption { color: rgba(255,255,255,.8); }
+  .hero-bars-animation { position: absolute; inset: auto 5% 30px auto; width: 42%; height: 45%; pointer-events: none; }
+  .context-image-wide { margin-bottom: 36px; }
+  .context-image-wide .context-image-media { aspect-ratio: 16 / 9; }
+  .commitment-visual { position: relative; padding-bottom: 72px; }
+  .commitment-symbol { position: absolute; right: -15px; bottom: 0; min-height: 0; width: 145px; gap: 8px; box-shadow: 0 12px 30px rgba(20,47,77,.16); }
+  .commitment-symbol svg { width: 50px; height: 50px; }
+  .commitment-symbol span { max-width: 100px; text-align: center; font-size: 7px; }
+  @media (max-width: 700px) {
+    .context-image-wide { margin-bottom: 26px; }
+    .context-image-frame { border-radius: 16px; }
+    .commitment-symbol { width: 120px; right: 0; }
+  }

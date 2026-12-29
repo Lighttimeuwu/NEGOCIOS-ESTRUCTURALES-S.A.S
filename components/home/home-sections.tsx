@@ -1,4 +1,5 @@
 import { ArrowUpRight, Banknote, BriefcaseBusiness, Check, FileCheck2, GraduationCap, HeartHandshake, MessageCircle, TrendingUp, Quote, ShieldCheck } from "lucide-react";
+import { ContextImage } from "@/components/home/context-image";
 import { Reveal } from "@/components/motion/reveal";
 import { CountUp } from "@/components/motion/count-up";
 import { FlyIn } from "@/components/motion/fly-in";
@@ -23,6 +24,14 @@ export const Stats = () => (
 export const Benefits = () => (
   <section id="beneficios" className="editorial-section benefits-section"><FlyIn from="left" className="wrap">
     <Reveal><div className="section-heading"><div><span className="eyebrow">MÁS QUE UN LUGAR DE TRABAJO</span><h2>Por qué trabajar<br /><span>con nosotros.</span></h2></div><p>Tu desarrollo importa. Esta es la experiencia<br /> que queremos construir contigo.</p></div></Reveal>
+    <Reveal><ContextImage
+      src="/images/capacitacion-equipo.jpg"
+      alt="Ilustración de una capacitación para asesores de cobranza"
+      width={1792}
+      height={1008}
+      sizes="(max-width: 700px) calc(100vw - 40px), 1120px"
+      className="context-image-wide"
+    /></Reveal>
     <div className="benefits-grid">
       {BENEFICIOS.map(([Icon, t, d], i) => <Reveal key={t}><article className="benefit-card"><div className="card-top"><span className="card-number">0{i + 1}</span><span className="benefit-icon"><Icon size={27} strokeWidth={1.6} /></span></div><h3>{t}</h3><p>{d}</p></article></Reveal>)}
     </div></FlyIn></section>
@@ -55,7 +64,16 @@ export const Operation = () => (
 );
 export const Compliance = () => (
   <section id="cumplimiento" className="editorial-section"><FlyIn from="right" className="wrap commitment-grid">
-    <div className="commitment-symbol"><ShieldCheck size={88} strokeWidth={1} /><span>CONFIANZA QUE SE CONSTRUYE</span></div>
+    <div className="commitment-visual">
+      <ContextImage
+        src="/images/asesoria-respetuosa.jpg"
+        alt="Ilustración de un asesor atendiendo una llamada con trato respetuoso"
+        width={1472}
+        height={1104}
+        sizes="(max-width: 700px) calc(100vw - 40px), 360px"
+      />
+      <div className="commitment-symbol"><ShieldCheck size={88} strokeWidth={1} /><span>CONFIANZA QUE SE CONSTRUYE</span></div>
+    </div>
     <div className="space-y-4 text-muted"><span className="eyebrow">NUESTRO COMPROMISO</span><h2>Cobramos con respeto y dentro de la ley</h2>
       <p>Damos información clara y contactamos en horarios permitidos. Tus datos como candidato se tratan conforme a la Ley 1581 de 2012.</p>
       {CORREO && <p>¿Quieres verificar una llamada o presentar un reclamo? Escríbenos a <a className="underline" href={`mailto:${CORREO}`}>{CORREO}</a>.</p>}</div></FlyIn></section>
