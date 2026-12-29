@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-const LINKS = [["Nosotros", "#beneficios"], ["Vacantes", "#vacantes"], ["Proceso", "#proceso"], ["Cumplimiento", "#cumplimiento"]];
+const LINKS = [["Inicio", "#inicio"], ["Quiénes somos", "#nosotros"], ["Servicios", "#servicios"], ["Proceso", "#proceso-cobranza"], ["Tecnología", "#tecnologia"], ["Cumplimiento", "#cumplimiento"], ["Clientes", "#clientes"], ["Vacantes", "#vacantes"], ["Contacto", "#contacto"]];
 export function Header() {
   const [open, setOpen] = useState(false);
   return (
