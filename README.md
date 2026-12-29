@@ -13,6 +13,9 @@ Sitio web de selección construido con Next.js, React, TypeScript y Tailwind CSS
 - `prisma/`: esquema de la base de datos.
 - `public/`: recursos públicos.
 - `documentacion/` y `requisitos/`: guías y documentos del proyecto.
+- `test/`: referencia visual independiente; la aplicación no importa archivos de esta carpeta.
+
+La sección de contacto carga un mapa de Google Maps al acercarse a ella. La dirección se configura en `lib/company.ts`.
 
 ## Requisitos
 

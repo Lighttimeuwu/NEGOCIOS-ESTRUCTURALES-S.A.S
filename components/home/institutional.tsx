@@ -1,4 +1,5 @@
 import { FlyIn } from "@/components/motion/fly-in";
+import { DIRECCION, MAPA_EMBEBIDO, MAPA_ENLACE, TELEFONO } from "@/lib/company";
 
 const VALUES = ["Respeto", "Transparencia", "Responsabilidad", "Desarrollo del talento"];
 const SERVICES = [
@@ -84,9 +85,15 @@ export function Clients() {
 
 export function Contact() {
   return (
-    <section id="contacto" className="editorial-section"><FlyIn className="wrap">
-      <h2>Hablemos de <span>tu cartera.</span></h2>
-      <p className="institutional-note">Operación en Bogotá, Colombia. Correo y teléfono por confirmar.</p>
+    <section id="contacto" className="editorial-section"><FlyIn className="wrap contact-grid">
+      <div>
+        <h2>Hablemos de <span>tu cartera.</span></h2>
+        <address className="contact-data">
+          <p><strong>Dirección</strong><br /><a href={MAPA_ENLACE} target="_blank" rel="noopener noreferrer">{DIRECCION}</a></p>
+          <p><strong>Teléfono</strong><br />{TELEFONO ?? "Por confirmar"}</p>
+        </address>
+      </div>
+      <iframe className="contact-map" src={MAPA_EMBEBIDO} title={`Mapa de ${DIRECCION}`} loading="lazy" referrerPolicy="no-referrer" allowFullScreen />
     </FlyIn></section>
   );
 }

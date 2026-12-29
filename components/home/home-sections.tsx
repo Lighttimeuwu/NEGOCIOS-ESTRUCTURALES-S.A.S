@@ -3,6 +3,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { CountUp } from "@/components/motion/count-up";
 import { FlyIn } from "@/components/motion/fly-in";
 import { TESTIMONIOS } from "@/lib/data";
+import { DIRECCION, MAPA_ENLACE } from "@/lib/company";
 
 const BENEFICIOS = [
   [Banknote, "Ingresos competitivos", "Salario base más bonificaciones por cumplimiento, con reglas de pago claras."],
@@ -68,7 +69,7 @@ export const FinalCta = () => (
 );
 export const Footer = () => (
   <footer className="site-footer"><div className="wrap">
-    <div className="footer-top"><div><p className="footer-name">Negocios Estructurales<span>.</span></p><p>Bogotá, Colombia<br />talento@tudominio.com</p></div>
+    <div className="footer-top"><div><p className="footer-name">Negocios Estructurales<span>.</span></p><p><a href={MAPA_ENLACE} target="_blank" rel="noopener noreferrer">{DIRECCION}</a><br />talento@tudominio.com</p></div>
     <nav aria-label="Legal"><a href="#">Política de privacidad</a><a href="#">Términos y condiciones</a><a href="#">Cookies</a></nav>
     <a href="#inicio" className="back-top" aria-label="Volver al inicio"><ArrowUpRight size={22} /></a></div>
     <p className="footer-bottom">© {new Date().getFullYear()} Negocios Estructurales S.A.S. Todos los derechos reservados.</p></div></footer>
