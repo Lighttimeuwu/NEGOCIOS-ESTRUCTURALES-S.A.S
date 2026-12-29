@@ -1,5 +1,5 @@
 import { FlyIn } from "@/components/motion/fly-in";
-import { DIRECCION, MAPA_EMBEBIDO, MAPA_ENLACE, TELEFONO } from "@/lib/company";
+import { CORREO, DIRECCION, MAPA_EMBEBIDO, MAPA_ENLACE, TELEFONO } from "@/lib/company";
 
 const VALUES = ["Respeto", "Transparencia", "Responsabilidad", "Desarrollo del talento"];
 const SERVICES = [
@@ -33,10 +33,9 @@ export function About() {
   return (
     <section className="editorial-section"><FlyIn className="wrap">
       <div className="info-grid">
-        <article><h3>Nuestra historia</h3><p>Espacio reservado para el año de fundación, el origen de la empresa y sus principales hitos.</p></article>
-        <article><h3>Misión · propuesta</h3><p>Impulsar una gestión de cartera responsable, con talento y comunicación cercana.</p></article>
-        <article><h3>Visión · propuesta</h3><p>Ser reconocidos por la calidad de la gestión, el desarrollo del talento y la confianza.</p></article>
-        <article><h3>Valores · propuesta</h3><Chips items={VALUES} /></article>
+        <article><h3>Misión</h3><p>Gestionar cartera de forma responsable, con personas preparadas y una comunicación cercana.</p></article>
+        <article><h3>Visión</h3><p>Ser reconocidos por la calidad de nuestra gestión y el desarrollo de nuestro equipo.</p></article>
+        <article><h3>Valores</h3><Chips items={VALUES} /></article>
       </div>
     </FlyIn></section>
   );
@@ -87,10 +86,11 @@ export function Contact() {
   return (
     <section id="contacto" className="editorial-section"><FlyIn className="wrap contact-grid">
       <div>
-        <h2>Hablemos de <span>tu cartera.</span></h2>
+        <h2><span>Hablemos.</span></h2>
         <address className="contact-data">
           <p><strong>Dirección</strong><br /><a href={MAPA_ENLACE} target="_blank" rel="noopener noreferrer">{DIRECCION}</a></p>
-          <p><strong>Teléfono</strong><br />{TELEFONO ?? "Por confirmar"}</p>
+          {TELEFONO && <p><strong>Teléfono</strong><br />{TELEFONO}</p>}
+          {CORREO && <p><strong>Correo</strong><br /><a href={`mailto:${CORREO}`}>{CORREO}</a></p>}
         </address>
       </div>
       <iframe className="contact-map" src={MAPA_EMBEBIDO} title={`Mapa de ${DIRECCION}`} loading="lazy" referrerPolicy="no-referrer" allowFullScreen />

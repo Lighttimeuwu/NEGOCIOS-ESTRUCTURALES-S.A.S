@@ -50,13 +50,24 @@ export async function POST(req: Request) {
   const vacante = VACANTES.find((item) => item.id === d.vacante)?.titulo ?? d.vacante;
   const safeName = escapeHtml(d.nombre);
   const safeVacante = escapeHtml(vacante);
-  const [hrResult, confirmationResult] = await Promise.allSettled([
+  const [hrResult] = await Promise.allSettled([
     resend.emails.send({
       from,
       to: hrEmail,
       subject: `Nueva postulación: ${d.nombre}`,
       text: `${d.nombre}\n${d.email}\n${d.tel}\nVacante: ${vacante}`,
+      attachments: [{ filename: cv.name, content: Buffer.from(await cv.arrayBuffer()) }],
     }),
+  ]);
+  if (hrResult.status === "rejected" || hrResult.value.error) {
+    console.error("No se pudo enviar la postulación a talento humano.");
+    return NextResponse.json(
+      { error: "La postulación quedó registrada, pero no se pudo entregar tu hoja de vida. Comunícate con el equipo de selección.", applicationSaved: true, cvDelivered: false },
+      { status: 503 },
+    );
+  }
+
+  const [confirmationResult] = await Promise.allSettled([
     resend.emails.send({
       from,
       to: d.email,
@@ -65,10 +76,8 @@ export async function POST(req: Request) {
       html: `<div style="margin:0;background:#f3f5f7;padding:32px 16px;font-family:Arial,sans-serif;color:#172033"><div style="max-width:600px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden"><div style="background:#17324d;padding:24px 32px;color:#fff"><strong style="font-size:18px">NEGOCIOS ESTRUCTURALES S.A.S.</strong></div><div style="padding:32px"><p>Hola ${safeName},</p><p>Confirmamos que recibimos tu postulación para la vacante <strong>${safeVacante}</strong>.</p><p>Nuestro equipo revisará tu información y se pondrá en contacto contigo si tu perfil se ajusta al proceso.</p><p>Gracias por tu interés en formar parte de nuestro equipo.</p><p style="margin-top:32px">Atentamente,<br><strong>Equipo de Selección</strong><br>Negocios Estructurales S.A.S.</p></div></div></div>`,
     }),
   ]);
-  const hrFailed = hrResult.status === "rejected" || Boolean(hrResult.value.error);
   const confirmationFailed = confirmationResult.status === "rejected" || Boolean(confirmationResult.value.error);
 
-  if (hrFailed) console.error("No se pudo enviar la notificación de postulación a talento humano.");
   if (confirmationFailed) {
     console.error("No se pudo enviar el correo de confirmación al postulante.");
     return NextResponse.json(

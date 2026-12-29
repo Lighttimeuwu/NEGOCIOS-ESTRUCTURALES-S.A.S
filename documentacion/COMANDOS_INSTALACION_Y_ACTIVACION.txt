@@ -120,5 +120,5 @@ npm start
 - npm install instala las dependencias ya declaradas por el proyecto.
 - PostgreSQL y Resend son servicios externos; requieren instalacion/configuracion aparte.
 - Cloudflare Turnstile es opcional.
-- El formulario valida el PDF, pero actualmente solo guarda el nombre del archivo; el PDF no se conserva.
-  Antes de usar el formulario en produccion, integrar almacenamiento privado para los archivos.
+- El PDF se envia adjunto por Resend a Talento Humano. La base de datos solo guarda el nombre;
+  la aplicacion no conserva el archivo en almacenamiento privado.

@@ -23,7 +23,7 @@ La sección de contacto carga un mapa de Google Maps al acercarse a ella. La dir
 - PostgreSQL para guardar postulaciones.
 - Una cuenta de Resend y un remitente verificado para enviar correos.
 - Opcional: Cloudflare Turnstile para proteger el formulario.
-- Pendiente para producción: almacenamiento privado de los archivos PDF. Actualmente el endpoint valida el PDF y guarda su nombre, pero no conserva el archivo.
+- La hoja de vida se envía adjunta por Resend a Talento Humano; la base de datos solo guarda el nombre del archivo. No hay almacenamiento privado de PDF en la aplicación.
 
 ## Instalación y ejecución
 

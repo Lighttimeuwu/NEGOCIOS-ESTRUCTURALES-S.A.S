@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-const LINKS = [["Inicio", "#inicio"], ["Quiénes somos", "#nosotros"], ["Servicios", "#servicios"], ["Proceso", "#proceso-cobranza"], ["Tecnología", "#tecnologia"], ["Cumplimiento", "#cumplimiento"], ["Clientes", "#clientes"], ["Vacantes", "#vacantes"], ["Contacto", "#contacto"]];
+const LINKS = [["Inicio", "#inicio"], ["Quiénes somos", "#nosotros"], ["Compromiso", "#cumplimiento"], ["Beneficios", "#beneficios"], ["Vacantes", "#vacantes"], ["Proceso de selección", "#proceso"], ["Contacto", "#contacto"]];
 export function Header() {
   const [open, setOpen] = useState(false);
   return (
@@ -15,7 +15,7 @@ export function Header() {
           {LINKS.map(([t, h]) => <a key={h} href={h} onClick={() => setOpen(false)}>{t}</a>)}
           <a href="#postular" onClick={() => setOpen(false)} className="header-mobile-cta">Postularme <ArrowUpRight size={16} /></a>
         </nav>
-        <a href="#postular" className="btn header-cta">Trabaja con nosotros <ArrowUpRight size={16} /></a>
+        <a href="#postular" className="btn header-cta">Postúlate <ArrowUpRight size={16} /></a>
         <button className="menu-button" aria-label={open ? "Cerrar menú" : "Abrir menú"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
       </div>
     </header>

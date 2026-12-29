@@ -3,17 +3,17 @@ import { Reveal } from "@/components/motion/reveal";
 import { CountUp } from "@/components/motion/count-up";
 import { FlyIn } from "@/components/motion/fly-in";
 import { TESTIMONIOS } from "@/lib/data";
-import { DIRECCION, MAPA_ENLACE } from "@/lib/company";
+import { CORREO, DIRECCION, MAPA_ENLACE } from "@/lib/company";
 
 const BENEFICIOS = [
-  [Banknote, "Ingresos competitivos", "Salario base más bonificaciones por cumplimiento, con reglas de pago claras."],
-  [GraduationCap, "Capacitación pagada", "Aprende negociación, herramientas y normativa antes de tu primera llamada."],
-  [TrendingUp, "Plan de carrera", "Rutas definidas hacia coordinación, calidad y formación."],
+  [Banknote, "Ingresos competitivos", "Salario base y bonificaciones por cumplimiento."],
+  [GraduationCap, "Capacitación pagada", "Aprendes negociación, herramientas y normativa antes de tu primera llamada."],
+  [TrendingUp, "Crecimiento", "Oportunidades en coordinación, calidad y formación."],
   [HeartHandshake, "Buen ambiente", "Horarios definidos, pausas activas y líderes que te acompañan."],
 ] as const;
-const PASOS = [["Postulación", "Llenas el formulario y adjuntas tu hoja de vida."], ["Entrevista", "Conversamos sobre tu experiencia y lo que buscas."], ["Prueba corta", "Un ejercicio de comunicación y manejo de objeciones."], ["Oferta", "Si encajas, recibes la propuesta y la fecha de ingreso."]];
+const PASOS = [["Postúlate", "Completa el formulario y adjunta tu hoja de vida."], ["Entrevista", "Hablamos de tu experiencia y expectativas."], ["Prueba corta", "Resuelves un caso de comunicación."], ["Oferta", "Si avanzas, te presentamos las condiciones y la fecha de ingreso."]];
 const PASO_ICONOS = [BriefcaseBusiness, MessageCircle, FileCheck2, Check];
-const CIFRAS: [number, string, string][] = [[150, "+", "asesores en el equipo"], [3, "", "países en operación"], [8, "+", "años de experiencia"], [40, " h", "de capacitación inicial"]];
+const CIFRAS: [number, string, string][] = [[150, "+", "asesores en el equipo"], [2, "", "mercados internacionales"], [8, "+", "años de experiencia"], [40, " h", "de capacitación inicial"]];
 
 export const Stats = () => (
   <section className="stats-strip"><dl className="wrap grid grid-cols-2 gap-6 py-10 md:grid-cols-4">
@@ -27,7 +27,7 @@ export const Benefits = () => (
       {BENEFICIOS.map(([Icon, t, d], i) => <Reveal key={t}><article className="benefit-card"><div className="card-top"><span className="card-number">0{i + 1}</span><span className="benefit-icon"><Icon size={27} strokeWidth={1.6} /></span></div><h3>{t}</h3><p>{d}</p></article></Reveal>)}
     </div></FlyIn></section>
 );
-export const Testimonials = () => (
+export const Testimonials = () => TESTIMONIOS.length === 0 ? null : (
   <section className="editorial-section testimonials-section"><FlyIn from="left" className="wrap">
     <span className="eyebrow">PERSONAS QUE CONECTAN</span><h2 className="text-4xl font-bold">Lo que cuentan nuestros asesores</h2>
     <div className="mt-10 grid gap-5 md:grid-cols-3">
@@ -44,8 +44,8 @@ export const Process = () => (
 );
 export const Operation = () => (
   <section className="editorial-section operation-section"><FlyIn from="left" className="wrap grid items-center gap-10 md:grid-cols-2">
-    <div><span className="eyebrow">SOMOS NEGOCIOS ESTRUCTURALES</span><h2>Operamos desde Colombia para <span>México y España.</span></h2>
-      <p className="mt-4 text-muted">Nuestro equipo en Bogotá gestiona carteras de dos mercados, con horarios y procesos adaptados a cada uno.</p></div>
+    <div><span className="eyebrow">SOMOS NEGOCIOS ESTRUCTURALES</span><h2>Desde Colombia para <span>México y España.</span></h2>
+      <p className="mt-4 text-muted">En Bogotá ayudamos a gestionar pagos pendientes, con procesos y horarios adaptados a cada mercado.</p></div>
     <svg viewBox="0 0 400 260" role="img" aria-label="Ruta de operación: Colombia atiende México y España" className="w-full">
       <path d="M110 200 Q70 130 90 70" fill="none" stroke="#3f6a96" strokeWidth="2" strokeDasharray="6 6" />
       <path d="M110 200 Q250 60 320 70" fill="none" stroke="#3f6a96" strokeWidth="2" strokeDasharray="6 6" />
@@ -57,8 +57,8 @@ export const Compliance = () => (
   <section id="cumplimiento" className="editorial-section"><FlyIn from="right" className="wrap commitment-grid">
     <div className="commitment-symbol"><ShieldCheck size={88} strokeWidth={1} /><span>CONFIANZA QUE SE CONSTRUYE</span></div>
     <div className="space-y-4 text-muted"><span className="eyebrow">NUESTRO COMPROMISO</span><h2>Cobramos con respeto y dentro de la ley</h2>
-      <p>Cada gestión se hace con trato digno, información veraz y horarios permitidos. Tus datos como candidato se tratan conforme a la Ley 1581 de 2012.</p>
-      <p>Texto de relleno: aquí irán el código de ética, la política de datos y los canales de reclamación.</p></div></FlyIn></section>
+      <p>Damos información clara y contactamos en horarios permitidos. Tus datos como candidato se tratan conforme a la Ley 1581 de 2012.</p>
+      {CORREO && <p>¿Quieres verificar una llamada o presentar un reclamo? Escríbenos a <a className="underline" href={`mailto:${CORREO}`}>{CORREO}</a>.</p>}</div></FlyIn></section>
 );
 export const FinalCta = () => (
   <section className="final-section"><div className="wrap">
@@ -69,8 +69,7 @@ export const FinalCta = () => (
 );
 export const Footer = () => (
   <footer className="site-footer"><div className="wrap">
-    <div className="footer-top"><div><p className="footer-name">Negocios Estructurales<span>.</span></p><p><a href={MAPA_ENLACE} target="_blank" rel="noopener noreferrer">{DIRECCION}</a><br />talento@tudominio.com</p></div>
-    <nav aria-label="Legal"><a href="#">Política de privacidad</a><a href="#">Términos y condiciones</a><a href="#">Cookies</a></nav>
+    <div className="footer-top"><div><p className="footer-name">Negocios Estructurales<span>.</span></p><p><a href={MAPA_ENLACE} target="_blank" rel="noopener noreferrer">{DIRECCION}</a>{CORREO && <><br /><a href={`mailto:${CORREO}`}>{CORREO}</a></>}</p></div>
     <a href="#inicio" className="back-top" aria-label="Volver al inicio"><ArrowUpRight size={22} /></a></div>
     <p className="footer-bottom">© {new Date().getFullYear()} Negocios Estructurales S.A.S. Todos los derechos reservados.</p></div></footer>
 );

@@ -144,5 +144,5 @@ NOTAS
 
 - El servicio PostgreSQL local escucha en el puerto 5432; Next.js usa el puerto 3000 por defecto.
 - Si cambias el puerto de PostgreSQL, actualiza DATABASE_URL.
-- El formulario valida el PDF, pero actualmente solo guarda su nombre; el archivo PDF no se conserva.
-  Antes de usar postulaciones en produccion, integra almacenamiento privado de archivos.
+- El PDF se envia adjunto por Resend a Talento Humano. La base de datos solo guarda el nombre;
+  la aplicacion no conserva el archivo en almacenamiento privado.

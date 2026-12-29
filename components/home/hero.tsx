@@ -11,16 +11,16 @@ export function Hero() {
     <section id="inicio" className="hero-section">
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <span className="eyebrow"><span className="small-rule" /> TU PRÓXIMO PASO EMPIEZA AQUÍ</span>
+          <span className="eyebrow"><span className="small-rule" /> ÚNETE A NUESTRO EQUIPO</span>
           <h1>
-            Construye una <em>carrera sólida</em> en gestión de cobranza
+            Construye tu <em>carrera</em> en gestión de cobranza
           </h1>
-          <p>Operamos desde Colombia carteras de México y España. Buscamos asesores que quieran <strong>crecer con capacitación real</strong> y metas claras.</p>
+          <p>Desde Bogotá gestionamos carteras de México y España. Súmate a nuestro equipo de asesores, con <strong>capacitación y metas claras</strong>.</p>
           <div className="hero-actions">
             <a href="#vacantes" className="btn-light">Ver vacantes <ArrowUpRight size={18} /></a>
-            <a href="#proceso" className="hero-link">Cómo es el proceso <ArrowRight size={17} /></a>
+            <a href="#proceso" className="hero-link">Cómo postularte <ArrowRight size={17} /></a>
           </div>
-          <div className="hero-note"><ShieldCheck size={20} /><span>Una gestión responsable.<br /><strong>Un trato siempre humano.</strong></span></div>
+          <div className="hero-note"><ShieldCheck size={20} /><span>Gestión responsable.<br /><strong>Trato humano.</strong></span></div>
         </div>
         <div aria-hidden="true" className="relative h-72 md:h-[26rem]">
           <svg viewBox="0 0 400 400" className="drift absolute inset-0 h-full w-full overflow-visible opacity-15" fill="none" stroke="#a9bdd2" strokeWidth="2">

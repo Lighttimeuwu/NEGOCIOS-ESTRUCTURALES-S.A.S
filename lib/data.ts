@@ -1,11 +1,24 @@
-export type Vacante = { id: string; titulo: string; pais: "México" | "España"; modalidad: "Presencial" | "Híbrido"; salario: string; min: number; max: number };
+export type Vacante = {
+  id: string;
+  titulo: string;
+  pais: "México" | "España";
+  modalidad: "Presencial" | "Híbrido";
+  descripcion: string;
+  salario: { texto: string; min: number; max: number } | null;
+  horario: string | null;
+  requisitos: string | null;
+};
+
 export const VACANTES: Vacante[] = [
-  { id: "asesor-mx", titulo: "Asesor de cobranza, cartera México", pais: "México", modalidad: "Presencial", salario: "$1.800.000 + bonos", min: 1800000, max: 2400000 },
-  { id: "asesor-es", titulo: "Asesor de cobranza, cartera España", pais: "España", modalidad: "Híbrido", salario: "$2.000.000 + bonos", min: 2000000, max: 2600000 },
-  { id: "preventiva", titulo: "Asesor de cobranza preventiva", pais: "México", modalidad: "Híbrido", salario: "$1.700.000 + bonos", min: 1700000, max: 2200000 },
+  { id: "asesor-mx", titulo: "Asesor de cobranza, cartera México", pais: "México", modalidad: "Presencial",
+    descripcion: "Acuerdas pagos con clientes en México y haces seguimiento a cada acuerdo.",
+    salario: null, horario: null, requisitos: null },
+  { id: "asesor-es", titulo: "Asesor de cobranza, cartera España", pais: "España", modalidad: "Híbrido",
+    descripcion: "Acuerdas pagos con clientes en España y haces seguimiento a cada acuerdo.",
+    salario: { texto: "$2.000.000 + bonos", min: 2000000, max: 2600000 }, horario: null, requisitos: null },
+  { id: "preventiva", titulo: "Asesor de cobranza preventiva", pais: "México", modalidad: "Híbrido",
+    descripcion: "Recuerdas a clientes en México sus fechas de pago antes del vencimiento y resuelves dudas.",
+    salario: null, horario: null, requisitos: null },
 ];
-export const TESTIMONIOS = [
-  { nombre: "Nombre Apellido", cargo: "Asesora, cartera México", texto: "Texto de relleno: la capacitación me dio seguridad desde la primera llamada y mi líder siempre estuvo cerca." },
-  { nombre: "Nombre Apellido", cargo: "Asesor, cartera España", texto: "Texto de relleno: entré sin experiencia y hoy coordino a un grupo. Los ascensos sí se cumplen." },
-  { nombre: "Nombre Apellido", cargo: "Asesor de cobranza preventiva", texto: "Texto de relleno: horarios claros, metas realistas y un equipo que se apoya." },
-];
+
+export const TESTIMONIOS: { nombre: string; cargo: string; texto: string }[] = [];

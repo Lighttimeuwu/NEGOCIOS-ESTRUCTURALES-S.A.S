@@ -28,7 +28,7 @@ export function Jobs() {
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <h3 className="text-xl font-medium">{v.titulo}</h3>
-                    <p className="mt-1 flex flex-wrap gap-x-4 text-sm text-muted"><span className="flex items-center gap-1"><MapPin size={14} />Bogotá · {v.modalidad}</span><span className="flex items-center gap-1"><Wallet size={14} />{v.salario}</span></p>
+                    <p className="mt-1 flex flex-wrap gap-x-4 text-sm text-muted"><span className="flex items-center gap-1"><MapPin size={14} />Bogotá · {v.modalidad}</span>{v.salario && <span className="flex items-center gap-1"><Wallet size={14} />{v.salario.texto}</span>}</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <button aria-expanded={isOpen} aria-controls={`d-${v.id}`} onClick={() => setOpen(isOpen ? null : v.id)} className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold text-navy transition-colors duration-300 hover:bg-navy/10">
@@ -38,11 +38,13 @@ export function Jobs() {
                   </div>
                 </div>
                 <div id={`d-${v.id}`} inert={!isOpen} className={`grid transition-[grid-template-rows,opacity] duration-300 ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
-                  <dl className="grid gap-x-8 gap-y-3 overflow-hidden text-sm sm:grid-cols-3">
-                    <div className="mt-4 border-t border-steel/30 pt-4"><dt className="font-semibold text-navy">Horario</dt><dd className="text-muted">[HORARIO]</dd></div>
-                    <div className="mt-4 border-t border-steel/30 pt-4"><dt className="font-semibold text-navy">Salario</dt><dd className="text-muted">{v.salario}</dd></div>
-                    <div className="mt-4 border-t border-steel/30 pt-4"><dt className="font-semibold text-navy">Requisitos</dt><dd className="text-muted">[REQUISITOS]</dd></div>
-                  </dl>
+                  <div className="overflow-hidden text-sm">
+                    <p className="mt-4 border-t border-steel/30 pt-4 text-muted">{v.descripcion}</p>
+                    <dl className="grid gap-x-8 gap-y-3 sm:grid-cols-3">
+                      {([["Horario", v.horario], ["Salario", v.salario?.texto], ["Requisitos", v.requisitos]] as const).map(([title, detail]) =>
+                        detail ? <div key={title} className="mt-3"><dt className="font-semibold text-navy">{title}</dt><dd className="text-muted">{detail}</dd></div> : null)}
+                    </dl>
+                  </div>
                 </div>
               </li>
             );
