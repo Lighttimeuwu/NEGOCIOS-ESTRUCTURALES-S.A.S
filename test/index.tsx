@@ -87,6 +87,40 @@ const steps = [
   },
 ];
 
+const values = ['Respeto', 'Transparencia', 'Responsabilidad', 'Desarrollo del talento'];
+
+const services = [
+  ['Cobranza preventiva', 'Recordatorios antes del vencimiento para evitar la mora.'],
+  ['Cobranza administrativa', 'Gestión de obligaciones en mora temprana y acuerdos de pago.'],
+  ['Cobranza prejurídica', 'Gestión de cartera vencida antes de una instancia legal.'],
+];
+
+const methodology = [
+  ['Análisis de cartera', 'Segmentamos por antigüedad, saldo y mercado.'],
+  ['Contacto', 'Buscamos a la persona en horarios y canales permitidos.'],
+  ['Acuerdo', 'Escuchamos su situación y planteamos opciones de pago.'],
+  ['Seguimiento', 'Verificamos el cumplimiento y reportamos resultados.'],
+];
+
+const tools = [
+  ['Telefonía', 'Marcación y registro de llamadas.'],
+  ['Gestión de cartera', 'Historial de contactos y acuerdos.'],
+  ['Calidad', 'Monitoreo de las conversaciones.'],
+  ['Reportes', 'Indicadores de gestión para cada cartera.'],
+];
+
+const sectors = ['Financiero', 'Telecomunicaciones', 'Comercio', 'Servicios'];
+
+function Cards({ items }: { items: string[][] }) {
+  return (
+    <div className="info-grid">
+      {items.map(([title, text]) => (
+        <article key={title}><h3>{title}</h3><p>{text}</p></article>
+      ))}
+    </div>
+  );
+}
+
 function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [notice, setNotice] = useState<'application' | 'privacy' | null>(null);
@@ -113,10 +147,14 @@ function Home() {
   }, []);
 
   const links = [
-    { title: 'Nosotros', href: '#nosotros' },
-    { title: 'Beneficios', href: '#beneficios' },
-    { title: 'Oportunidades', href: '#oportunidades' },
-    { title: 'Nuestro compromiso', href: '#compromiso' },
+    { title: 'Inicio', href: '#inicio' },
+    { title: 'Quiénes somos', href: '#nosotros' },
+    { title: 'Servicios', href: '#servicios' },
+    { title: 'Proceso', href: '#proceso' },
+    { title: 'Tecnología', href: '#tecnologia' },
+    { title: 'Cumplimiento', href: '#compromiso' },
+    { title: 'Clientes', href: '#clientes' },
+    { title: 'Contacto', href: '#contacto' },
   ];
 
   return (
@@ -171,6 +209,7 @@ function Home() {
                 <span>Un futuro juntos.</span>
               </h1>
               <p>
+                Gestionamos cartera para México y España con un trato humano y responsable.
                 Las buenas conversaciones abren oportunidades. Construye tu camino
                 en gestión de cobranza con un equipo que cree en el valor de las personas.
               </p>
@@ -274,6 +313,81 @@ function Home() {
               </div>
             </article>
           </div>
+          <div className="container about-extra">
+            <h3>Nuestra historia</h3>
+            <p>Espacio reservado para el año de fundación, el origen de la empresa y sus principales hitos.</p>
+            <h3>Nuestros valores · propuesta</h3>
+            <ul className="chip-list">{values.map(v => <li key={v}>{v}</li>)}</ul>
+          </div>
+        </section>
+
+        <section id="servicios" className="section">
+          <div className="container">
+            <h2>Soluciones de <span>cobranza.</span></h2>
+            <Cards items={services} />
+            <p className="editorial-note">Portafolio propuesto, pendiente de confirmación.</p>
+          </div>
+        </section>
+
+        <section id="proceso" className="section process-section">
+          <div className="container">
+            <h2>Nuestro <span>proceso.</span></h2>
+            <div className="process-grid">
+              {methodology.map(([title, text], i) => (
+                <article key={title}>
+                  <div className="process-top"><span>0{i + 1}</span></div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </article>
+              ))}
+            </div>
+            <p className="editorial-note">Metodología propuesta, pendiente de validación.</p>
+          </div>
+        </section>
+
+        <section id="tecnologia" className="section">
+          <div className="container">
+            <h2>Tecnología que <span>acompaña.</span></h2>
+            <Cards items={tools} />
+            <p className="editorial-note">Infraestructura y herramientas por confirmar.</p>
+          </div>
+        </section>
+
+        <section id="compromiso" className="section commitment-section">
+          <div className="container commitment-grid">
+            <div className="commitment-symbol">
+              <ShieldCheck size={88} strokeWidth={1} />
+              <span>CONFIANZA QUE SE CONSTRUYE</span>
+            </div>
+            <div>
+              <span className="eyebrow">NUESTRO COMPROMISO</span>
+              <h2>Cobramos con respeto<br />y dentro de la ley</h2>
+              <p>
+                Cada gestión se hace con trato digno, información veraz y horarios
+                permitidos. Tus datos como candidato se tratan conforme a la Ley 1581 de 2012.
+              </p>
+              <div className="commitment-points">
+                <span><Check size={17} /> Comunicación respetuosa</span>
+                <span><Check size={17} /> Cuidado de la información</span>
+                <span><Check size={17} /> Compromiso con la normativa aplicable</span>
+              </div>
+              <button className="text-link" onClick={() => setNotice('privacy')}>
+                Privacidad y tratamiento de datos <ArrowUpRight size={17} />
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="clientes" className="section">
+          <div className="container">
+            <h2>Aliados y <span>sectores.</span></h2>
+            <p>Carteras para los mercados de México y España.</p>
+            <ul className="chip-list">{sectors.map(v => <li key={v}>{v}</li>)}</ul>
+            <p className="editorial-note">
+              Sectores de referencia por confirmar. Los nombres y logotipos de aliados
+              se publicarán con su autorización.
+            </p>
+          </div>
         </section>
 
         <section id="beneficios" className="section benefits-section">
@@ -363,7 +477,7 @@ function Home() {
           </div>
         </section>
 
-        <section id="proceso" className="section process-section">
+        <section id="seleccion" className="section selection-section">
           <div className="container">
             <span className="eyebrow">UN CAMINO CLARO, DESDE EL INICIO</span>
             <h2>Así es el proceso<br />de <span>selección.</span></h2>
@@ -385,31 +499,6 @@ function Home() {
           </div>
         </section>
 
-        <section id="compromiso" className="section commitment-section">
-          <div className="container commitment-grid">
-            <div className="commitment-symbol">
-              <ShieldCheck size={88} strokeWidth={1} />
-              <span>CONFIANZA QUE SE CONSTRUYE</span>
-            </div>
-            <div>
-              <span className="eyebrow">NUESTRO COMPROMISO</span>
-              <h2>Cobramos con respeto<br />y dentro de la ley</h2>
-              <p>
-                Cada gestión se hace con trato digno, información veraz y horarios
-                permitidos. Tus datos como candidato se tratan conforme a la Ley 1581 de 2012.
-              </p>
-              <div className="commitment-points">
-                <span><Check size={17} /> Comunicación respetuosa</span>
-                <span><Check size={17} /> Cuidado de la información</span>
-                <span><Check size={17} /> Compromiso con la normativa aplicable</span>
-              </div>
-              <button className="text-link" onClick={() => setNotice('privacy')}>
-                Privacidad y tratamiento de datos <ArrowUpRight size={17} />
-              </button>
-            </div>
-          </div>
-        </section>
-
         <section className="final-section">
           <div className="container final-inner">
             <div>
@@ -419,6 +508,24 @@ function Home() {
             <button className="button button-light" onClick={() => setNotice('application')}>
               Quiero ser parte <ArrowUpRight size={19} />
             </button>
+          </div>
+        </section>
+        <section id="contacto" className="section">
+          <div className="container about-grid">
+            <div>
+              <h2>Hablemos de <span>tu cartera.</span></h2>
+              <p>Operación en Bogotá, Colombia. Correo y teléfono por confirmar.</p>
+            </div>
+            <form className="contact-form" onSubmit={e => e.preventDefault()}>
+              <p id="form-status">El formulario aún no está habilitado; no se envía ni guarda información.</p>
+              <fieldset disabled aria-describedby="form-status">
+              <label>Nombre<input name="nombre" type="text" /></label>
+              <label>Empresa<input name="empresa" type="text" /></label>
+              <label>Correo<input name="correo" type="email" /></label>
+              <label>Mensaje<textarea name="mensaje" rows={4} /></label>
+              <button type="submit" className="button">Enviar mensaje</button>
+              </fieldset>
+            </form>
           </div>
         </section>
       </main>
@@ -435,6 +542,7 @@ function Home() {
             <nav aria-label="Navegación del pie de página">
               <a href="#nosotros">Nosotros</a>
               <a href="#oportunidades">Trabaja con nosotros</a>
+              <a href="#contacto">Contacto</a>
               <button onClick={() => setNotice('privacy')}>Privacidad</button>
             </nav>
             <a className="back-top" href="#inicio" aria-label="Volver al inicio">

@@ -398,3 +398,25 @@ h3 { font-weight: 600; }
     transition-duration: .01ms !important;
   }
 }
+
+/* Secciones institucionales */
+section[id] { scroll-margin-top: 86px; }
+.about-extra { margin-top: 40px; }
+.about-extra h3 { font-size: 17px; margin: 24px 0 8px; }
+.about-extra p, #clientes p, #contacto p, .info-grid p { color: var(--muted-foreground); font-size: 13px; line-height: 1.85; }
+.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; margin-top: 36px; }
+.info-grid article { border-top: 2px solid var(--brand-blue); padding-top: 18px; }
+.info-grid h3 { font-size: 17px; margin-bottom: 8px; }
+.chip-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.chip-list li { padding: 10px 18px; border-radius: 100px; background: var(--secondary); font-size: 13px; }
+.contact-form fieldset { display: grid; gap: 14px; margin-top: 16px; }
+.contact-form label { display: grid; gap: 6px; font-size: 13px; }
+.contact-form input, .contact-form textarea { border: 1px solid var(--input); border-radius: 8px; padding: 12px; width: 100%; }
+.contact-form :disabled { cursor: not-allowed; }
+.contact-form .button:disabled { opacity: .5; transform: none; }
+.selection-section .process-grid p, .selection-section .editorial-note { color: var(--muted-foreground); }
+@media (max-width: 1250px) {
+  .menu-button { display: block; padding: 8px; }
+  .navigation { display: none; position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100vh - 86px); overflow-y: auto; background: var(--background); padding: 25px; border-bottom: 1px solid var(--border); }
+  .navigation.is-open { display: flex; flex-direction: column; align-items: stretch; gap: 20px; }
+}
