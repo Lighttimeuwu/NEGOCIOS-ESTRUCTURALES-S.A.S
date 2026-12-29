@@ -1,10 +1,10 @@
-import { Header } from "@/components/header";
-import { Hero } from "@/components/hero";
-import { Jobs } from "@/components/jobs";
-import { ApplyForm } from "@/components/apply-form";
-import { FlyIn } from "@/components/fly-in";
-import { Stats, Benefits, Testimonials, Process, Operation, Compliance, FinalCta, Footer } from "@/components/home-sections";
-import { About, Services, Methodology, Technology, Clients, Contact } from "@/components/institutional";
+import { Header } from "@/components/layout/header";
+import { Hero } from "@/components/home/hero";
+import { Jobs } from "@/components/home/jobs";
+import { ApplyForm } from "@/components/forms/apply-form";
+import { FlyIn } from "@/components/motion/fly-in";
+import { Stats, Benefits, Testimonials, Process, Operation, Compliance, FinalCta, Footer } from "@/components/home/home-sections";
+import { About, Services, Methodology, Technology, Clients, Contact } from "@/components/home/institutional";
 import { VACANTES } from "@/lib/data";
 
 const jsonLd = VACANTES.map((v) => ({

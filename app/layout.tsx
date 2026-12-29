@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
-import { SmoothScroll } from "@/components/smooth-scroll";
-import { CookieBanner } from "@/components/cookie-banner";
+import { SmoothScroll } from "@/components/layout/smooth-scroll";
+import { CookieBanner } from "@/components/layout/cookie-banner";
 import "./globals.css";
 
 const head = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage" });

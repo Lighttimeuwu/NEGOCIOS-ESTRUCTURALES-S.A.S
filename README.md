@@ -1,6 +1,18 @@
 # Negocios Estructurales S.A.S.
 
-Sitio web de selección construido con Next.js, React, TypeScript y Tailwind CSS. La aplicación Next.js vive en la raíz del repositorio; las carpetas `static/` y `templates/` conservan la versión HTML anterior.
+Sitio web de selección construido con Next.js, React, TypeScript y Tailwind CSS.
+
+## Estructura
+
+- `app/`: páginas, estilos globales y ruta de API.
+- `components/home/`: secciones de la página principal.
+- `components/layout/`: navegación y elementos globales.
+- `components/forms/`: formulario de postulación.
+- `components/motion/`: componentes de animación.
+- `lib/`: datos, validaciones y acceso a la base de datos.
+- `prisma/`: esquema de la base de datos.
+- `public/`: recursos públicos.
+- `documentacion/` y `requisitos/`: guías y documentos del proyecto.
 
 ## Requisitos
 

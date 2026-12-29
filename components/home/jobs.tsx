@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { ChevronDown, MapPin, Wallet } from "lucide-react";
 import { VACANTES } from "@/lib/data";
-import { FlyIn } from "./fly-in";
+import { FlyIn } from "@/components/motion/fly-in";
 
 const sel = "w-full rounded-lg border-[1.5px] border-slate-200 bg-white px-3 py-2";
 

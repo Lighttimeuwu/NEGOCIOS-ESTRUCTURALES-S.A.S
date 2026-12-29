@@ -1,7 +1,7 @@
 import { ArrowUpRight, Banknote, BriefcaseBusiness, Check, FileCheck2, GraduationCap, HeartHandshake, MessageCircle, TrendingUp, Quote, ShieldCheck } from "lucide-react";
-import { Reveal } from "./reveal";
-import { CountUp } from "./count-up";
-import { FlyIn } from "./fly-in";
+import { Reveal } from "@/components/motion/reveal";
+import { CountUp } from "@/components/motion/count-up";
+import { FlyIn } from "@/components/motion/fly-in";
 import { TESTIMONIOS } from "@/lib/data";
 
 const BENEFICIOS = [
@@ -34,7 +34,7 @@ export const Testimonials = () => (
     </div></FlyIn></section>
 );
 export const Process = () => (
-  <section id="seleccion" className="editorial-section process-section"><FlyIn from="right" className="wrap">
+  <section id="proceso" className="editorial-section process-section"><FlyIn from="right" className="wrap">
     <span className="eyebrow">UN CAMINO CLARO, DESDE EL INICIO</span>
     <h2>Así es el proceso<br />de <span>selección.</span></h2>
     <ol className="process-grid">

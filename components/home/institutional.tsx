@@ -1,4 +1,4 @@
-import { FlyIn } from "./fly-in";
+import { FlyIn } from "@/components/motion/fly-in";
 
 const VALUES = ["Respeto", "Transparencia", "Responsabilidad", "Desarrollo del talento"];
 const SERVICES = [
