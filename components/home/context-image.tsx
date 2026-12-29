@@ -16,7 +16,6 @@ export function ContextImage({ src, alt, width, height, sizes, priority = false,
       <div className="context-image-frame">
         <Image src={src} alt={alt} width={width} height={height} sizes={sizes} priority={priority} className="context-image-media" />
       </div>
-      <figcaption>Imagen ilustrativa generada con IA</figcaption>
     </figure>
   );
 }

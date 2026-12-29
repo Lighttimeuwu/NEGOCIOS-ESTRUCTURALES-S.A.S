@@ -182,11 +182,9 @@ html { scroll-padding-top: 108px; }
   .context-image { min-width: 0; margin: 0; }
   .context-image-frame { overflow: hidden; border: 1px solid var(--editorial-border); border-radius: 20px; background: #dceefa; box-shadow: 0 18px 45px rgba(20,47,77,.12); }
   .context-image-media { display: block; width: 100%; height: auto; object-fit: cover; }
-  .context-image figcaption { margin-top: 8px; color: var(--color-muted); font-size: 10px; line-height: 1.5; }
   .hero-visual { position: relative; }
   .hero-context-image .context-image-frame { border-color: rgba(184,219,245,.35); box-shadow: 0 24px 60px rgba(4,22,40,.3); }
   .hero-context-image .context-image-media { aspect-ratio: 4 / 3; }
-  .hero-context-image figcaption { color: rgba(255,255,255,.8); }
   .hero-bars-animation { position: absolute; inset: auto 5% 30px auto; width: 42%; height: 45%; pointer-events: none; }
   .context-image-wide { margin-bottom: 36px; }
   .context-image-wide .context-image-media { aspect-ratio: 16 / 9; }
